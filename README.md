@@ -1,0 +1,19 @@
+<p align="center"><img src="logo.svg" width="80" alt="Logo PATOK"></p>
+
+# PATOK
+
+**Patokan kode wilayah Kabupaten Barito Selatan (6204).**
+
+Karena saking pusingnya (lupa mulu) soal kode daerah di Kabupaten Barito Selatan, maka terciptalah inovasi PatoK - Patokan Kode. 
+Aplikasi web sederhana untuk mencari kode kecamatan dan desa, atau sebaliknya mengecek nama wilayah dari kodenya. 
+
+## Fitur
+- **Nama ke kode**: ketik nama desa atau kecamatan, kode lengkapnya langsung muncul.
+- **Kode ke nama**: tempel satu atau banyak kode, nama wilayahnya langsung terbaca.
+- Filter per kecamatan, tombol salin, dan hasil bisa ditempel ke Excel.
+- Mode terang dan gelap.
+
+## Format kode
+`6204` (kabupaten) + `3 digit` (kecamatan) + `3 digit` (desa)
+
+Contoh: `6204010005` = Desa Tampulang, Kecamatan Jenamas.
