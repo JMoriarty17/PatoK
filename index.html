@@ -397,9 +397,6 @@
         }
 
         .gi {
-            display: flex;
-            align-items: center;
-            gap: 6px;
             border: 1px solid var(--line);
             border-radius: 8px;
             padding: 6px 8px;
@@ -409,17 +406,35 @@
             font-size: .92rem
         }
 
-        .gi small {
-            display: block;
-            color: var(--mute);
-            font-size: .7rem
+        .gi label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer
+        }
+
+        .gi.multi {
+            grid-column: span 2
+        }
+
+        .subs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+            font-size: .8rem;
+            color: var(--mute)
+        }
+
+        .subs label {
+            gap: 4px
         }
 
         .gi.taken {
             border-color: var(--des)
         }
 
-        .gi:has(input:checked) {
+        .gi:has(input[data-main]:checked) {
             background: var(--hi);
             border-color: var(--kec)
         }
@@ -632,9 +647,8 @@
             <div class="panel two">
                 <label class="fld">Email pengawas<input id="a-sup" type="email" placeholder="email pengawas"
                         autocomplete="off"></label>
-                <label class="fld">Email pencacah<input id="a-cnc" type="email" list="dl-cnc"
-                        placeholder="email pencacah" autocomplete="off"></label>
-                <datalist id="dl-cnc"></datalist>
+                <label class="fld">Email pencacah<input id="a-cnc" type="email" placeholder="email pencacah"
+                        autocomplete="off"></label>
             </div>
             <div class="panel">
                 <div class="two">

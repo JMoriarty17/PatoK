@@ -7,7 +7,7 @@
     const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } } };
     const KNAME = Object.fromEntries(DATA.kec);
     const DNAME = {}; DATA.desa.forEach(d => { DNAME[d[0] + d[1]] = d[2] });
-    let rows = store.get("patok.rows", []), mails = store.get("patok.mails", []), selected = new Set();
+    let rows = store.get("patok.rows", []), mails = store.get("patok.mails", []), selected = new Map();
     $("a-sup").value = store.get("patok.sup", "");
     const save = () => { store.set("patok.rows", rows); store.set("patok.mails", mails) };
     const keyOf = r => r.kec + r.desa + r.sls + r.sub;
@@ -31,7 +31,7 @@
     const slsOf = (kec, desa) => SLS["6204" + kec + desa] || null;
     function fillDesa() {
         selD.innerHTML = DATA.desa.filter(d => d[0] === selK.value).map(d => `<option value="${d[1]}">[${d[1]}] ${esc(d[2])}${slsOf(d[0], d[1]) ? "" : " (tanpa data SLS)"}</option>`).join("");
-        selected = new Set(); $("a-qmsg").textContent = ""; renderGrid();
+        selected = new Map(); $("a-qmsg").textContent = ""; renderGrid();
     }
     function manualMode() { return $("a-manual-cb").checked || !slsOf(cur().kec, cur().desa) }
     function renderGrid() {
@@ -45,8 +45,8 @@
         const all = Object.keys(data).sort(), sp = all.filter(s => s[0] !== "0").length;
         const keys = all.filter(s => showSp || s[0] === "0" || selected.has(s));
         $("a-grid").innerHTML = keys.map(s => {
-            const t = taken[s], subs = data[s];
-            return `<label class="gi${t ? " taken" : ""}" title="${t ? esc("Sudah diassign: " + [...t].join(", ")) : ""}"><input type="checkbox" value="${s}"${selected.has(s) ? " checked" : ""}><span>${s}${subs.length > 1 ? `<small>sub ${subs.join(",")}</small>` : ""}</span></label>`
+            const t = taken[s], subs = data[s], on = selected.has(s), ss = selected.get(s) || new Set();
+            return `<div class="gi${t ? " taken" : ""}${subs.length > 1 ? " multi" : ""}" title="${t ? esc("Sudah diassign: " + [...t].join(", ")) : ""}"><label><input type="checkbox" data-main value="${s}"${on ? " checked" : ""}><span>${s}</span></label>${subs.length > 1 ? `<div class="subs">sub: ${subs.map(b => `<label><input type="checkbox" data-s="${s}" value="${b}"${on && ss.has(b) ? " checked" : ""}${on ? "" : " disabled"}>${b}</label>`).join("")}</div>` : ""}</div>`
         }).join("") || '<div class="empty">Tidak ada SLS.</div>';
         $("a-count").textContent = `${all.length - sp} SLS reguler${sp ? `, ${sp} khusus` : ""}, ${selected.size} dipilih`;
     }
@@ -55,7 +55,7 @@
         if (r.err) { say("a-qmsg", r.err, "warn"); return }
         if (!data) return;
         const miss = [];
-        r.vals.forEach(s => { if (data[s]) { selected.add(s); if (s[0] !== "0") $("a-special").checked = true } else miss.push(s) });
+        r.vals.forEach(s => { if (data[s]) { selected.set(s, new Set(data[s])); if (s[0] !== "0") $("a-special").checked = true } else miss.push(s) });
         say("a-qmsg", miss.length ? `Tidak ada di daftar desa ini: ${miss.join(", ")}` : `${r.vals.length} SLS dipilih`, miss.length ? "warn" : "ok");
         renderGrid();
     }
@@ -71,7 +71,8 @@
             r.vals.forEach(a => s.vals.forEach(b => pairs.push([a, b])));
         } else {
             if (!selected.size) { say("a-msg", "Centang SLS dulu.", "warn"); return }
-            [...selected].sort().forEach(s => data[s].forEach(b => pairs.push([s, b])));
+            [...selected.keys()].sort().forEach(s => [...selected.get(s)].sort().forEach(b => pairs.push([s, b])));
+            if (!pairs.length) { say("a-msg", "Centang minimal satu SubSLS.", "warn"); return }
         }
         const byKey = {}; rows.forEach(r => { (byKey[keyOf(r)] = byKey[keyOf(r)] || new Set()).add(r.cnc) });
         let added = 0, skipped = 0, clash = 0;
@@ -83,7 +84,7 @@
         });
         if (!mails.includes(cnc)) mails.push(cnc);
         store.set("patok.sup", sup); save();
-        selected = new Set(); $("a-quick").value = ""; $("a-qmsg").textContent = "";
+        selected = new Map(); $("a-quick").value = ""; $("a-qmsg").textContent = "";
         say("a-msg", `Ditambahkan ${added} baris${skipped ? `, ${skipped} dilewati (sudah ada)` : ""}${clash ? `, ${clash} bentrok dengan pencacah lain (ditandai merah)` : ""}.${note}`, clash || note ? "warn" : "ok");
         renderAll();
     }
@@ -106,19 +107,23 @@
         $("a-covsum").textContent = `Cek cakupan (${out.length} desa)`;
     }
     function renderAll() {
-        $("dl-cnc").innerHTML = mails.map(m => `<option value="${esc(m)}">`).join("");
         renderGrid(); renderTable(); renderCov();
     }
     const aoa = () => [["PROVINSI", "KABUPATEN/KOTA", "KECAMATAN", "DESA", "SLS", "SUBSLS", "Email Pengawas", "Email Pencacah"], ...rows.map(r => [62, "04", r.kec, r.desa, r.sls, r.sub, r.sup, r.cnc])];
     window.PATOK_ASSIGN = { aoa, get rows() { return rows } };
 
     selK.addEventListener("change", fillDesa);
-    selD.addEventListener("change", () => { selected = new Set(); $("a-qmsg").textContent = ""; renderGrid() });
+    selD.addEventListener("change", () => { selected = new Map(); $("a-qmsg").textContent = ""; renderGrid() });
     $("a-special").addEventListener("change", renderGrid);
     $("a-manual-cb").addEventListener("change", renderGrid);
-    $("a-grid").addEventListener("change", e => { const c = e.target; if (c.type !== "checkbox") return; c.checked ? selected.add(c.value) : selected.delete(c.value); renderGrid() });
-    $("a-all").addEventListener("click", () => { $("a-grid").querySelectorAll("input").forEach(i => selected.add(i.value)); renderGrid() });
-    $("a-none").addEventListener("click", () => { selected = new Set(); renderGrid() });
+    $("a-grid").addEventListener("change", e => {
+        const c = e.target; if (c.type !== "checkbox") return;
+        if (c.dataset.s) { const set = selected.get(c.dataset.s); if (set) { c.checked ? set.add(c.value) : set.delete(c.value) } renderGrid(); return }
+        if (c.checked) { const d = slsOf(cur().kec, cur().desa); selected.set(c.value, new Set(d[c.value])) } else selected.delete(c.value);
+        renderGrid()
+    });
+    $("a-all").addEventListener("click", () => { const d = slsOf(cur().kec, cur().desa); $("a-grid").querySelectorAll("input[data-main]").forEach(i => selected.set(i.value, new Set(d[i.value]))); renderGrid() });
+    $("a-none").addEventListener("click", () => { selected = new Map(); renderGrid() });
     $("a-qgo").addEventListener("click", quick);
     $("a-quick").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); quick() } });
     $("a-add").addEventListener("click", add);
