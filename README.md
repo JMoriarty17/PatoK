@@ -4,9 +4,9 @@
 
 **Patokan kode wilayah Kabupaten Barito Selatan (6204).**
 
-Aplikasi web sederhana untuk mencari kode kecamatan dan desa, atau sebaliknya mengecek nama wilayah dari kodenya. Tanpa instalasi, langsung jalan di browser (HP maupun komputer).
+Karena saking ribetnya (sering lupa juga) nyari kodenya, maka muncullah PatoK (Patokan Kode).
+Aplikasi web sederhana untuk mencari kode kecamatan dan desa, atau sebaliknya mengecek nama wilayah dari kodenya.
 
-**Buka aplikasi:** https://USERNAME.github.io/patok/
 
 ## Fitur
 - **Nama ke kode**: ketik nama desa atau kecamatan, kode lengkapnya langsung muncul.
