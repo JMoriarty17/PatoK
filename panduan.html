@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panduan · PATOK</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#1f4d45">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2ecdc;--card:#f9f5e9;--ink:#1c2a28;--mute:#6a6857;--line:#d5ccb4;--kab:#8a8070;--kec:#1f6a5c;--des:#b4421a;--hi:#e6dfc9;
+--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans",system-ui,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121817;--card:#182120;--ink:#ece6d2;--mute:#a2a08f;--line:#2f3a37;--kab:#8f8a78;--kec:#58c1ad;--des:#f0915a;--hi:#1f2d2b;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans)}
+main{max-width:740px;margin:0 auto;padding:16px 18px 56px}
+a{color:var(--kec)}
+:focus-visible{outline:3px solid var(--kec);outline-offset:2px}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0 14px;margin:0 0 16px;border-bottom:3px double var(--ink)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:44px;height:44px;flex:none}
+h1{font:700 1.8rem/1 var(--serif);letter-spacing:.04em;margin:0}
+.tag{margin:4px 0 0;color:var(--mute);font-size:.85rem}
+.back{font-weight:600;font-size:.85rem;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--ink)}
+.intro{font-size:1.02rem;margin:0 0 14px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 22px;font:500 .85rem var(--mono)}
+nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+details{border-top:2px solid var(--ink);margin:0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 1.25rem/1.3 var(--serif);padding:14px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 1.1rem var(--mono);color:var(--mute)}
+details[open]>summary::after{content:"−"}
+details .in{padding:0 0 18px}
+h3{font:600 .75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:20px 0 6px}
+p{margin:8px 0}
+ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
+code{font:500 .88em var(--mono);background:var(--hi);padding:1px 6px;border-radius:2px}
+.seg b{font-family:var(--mono)}.k1{color:var(--kab)}.k2{color:var(--kec)}.k3{color:var(--des)}
+figure{margin:14px 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--ink)}
+figcaption{font:500 .76rem var(--mono);color:var(--mute);margin-top:6px}
+.missing{border:2px dashed var(--line);padding:26px 14px;text-align:center;color:var(--mute);font-size:.85rem;background:var(--card)}
+.missing code{display:inline-block;margin-top:4px}
+.tip{border-left:4px solid var(--kec);background:var(--hi);padding:8px 14px;margin:12px 0;font-size:.94rem}
+.warn{border-left-color:var(--des)}
+.foot{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font:500 .78rem var(--mono);color:var(--mute)}
+</style></head><body><main>
+<header class="mast"><div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#1f4d45"/><polygon points="23,8 41,8 41,46 32,58 23,46" fill="#f2ecdc"/><rect x="23" y="13" width="18" height="6" fill="#8a8070"/><rect x="23" y="22" width="18" height="6" fill="#3a8f80"/><rect x="23" y="31" width="18" height="6" fill="#b4421a"/></svg><div><h1>PANDUAN</h1><p class="tag">PATOK · Kode wilayah Kab. Barito Selatan</p></div></div><a class="back" href="index.html">← Kembali ke PATOK</a></header>
+<p class="intro">Cara mencari kode wilayah dan menyiapkan assign mitra ke FASIH-SM.</p>
+<nav class="toc" aria-label="Daftar isi"><a href="#mulai">Mulai</a><a href="#nama">Nama → kode</a><a href="#kode">Kode → nama</a><a href="#assign">Assign mitra</a><a href="#bingung">Sering membingungkan</a><a href="#tanya">Tanya jawab</a></nav>
+
+<details id="mulai" open><summary>Mulai dari sini</summary><div class="in">
+<p>PATOK punya tiga tab di bagian atas: <b>Nama ke kode</b>, <b>Kode ke nama</b>, dan <b>Assign mitra</b>.</p>
+<p>Kode wilayah disusun dari tiga bagian:</p>
+<p class="seg"><b class="k1">6204</b> + <b class="k2">3 digit kecamatan</b> + <b class="k3">3 digit desa</b>, misalnya <code>6204010005</code> (Desa Tampulang, Kecamatan Jenamas). Di kode SLS ada tambahan 4 digit SLS dan 2 digit SubSLS, jadi totalnya 16 digit.</p>
+<p>PATOK berjalan sepenuhnya di browser. Tidak ada data yang dikirim ke server.</p>
+</div></details>
+
+<details id="nama" open><summary>1. Mencari kode dari nama</summary><div class="in">
+<ol>
+<li>Buka tab <b>Nama ke kode</b>.</li>
+<li>Ketik nama desa atau kecamatan di kolom pencarian. Boleh sebagian saja, misalnya <code>tampul</code>.</li>
+<li>Untuk mempersempit, klik nama kecamatan di daftar sebelah kiri (di HP berupa deretan tombol di bawah kolom pencarian).</li>
+<li>Klik <b>Salin</b> di baris yang dicari untuk menyalin kode lengkapnya.</li>
+</ol>
+<figure><img src="gambar/01-nama-ke-kode.png" alt="Tab Nama ke kode dengan hasil pencarian desa"><figcaption>Gambar 1. Hasil pencarian nama desa beserta kodenya.</figcaption></figure>
+<p>Kolom pencarian juga mengenali kode. Mengetik <code>6204030</code> menampilkan semua desa di Karau Kuala.</p>
+</div></details>
+
+<details id="kode" open><summary>2. Mengecek nama dari kode</summary><div class="in">
+<ol>
+<li>Buka tab <b>Kode ke nama</b>.</li>
+<li>Tempel satu atau banyak kode, satu kode per baris (koma atau titik koma juga boleh).</li>
+<li>Hasil langsung muncul di bawahnya. Klik <b>Salin hasil</b> untuk menempelkannya ke Excel.</li>
+</ol>
+<figure><img src="gambar/02-kode-ke-nama.png" alt="Tab Kode ke nama dengan beberapa kode dan hasilnya"><figcaption>Gambar 2. Beberapa kode ditempel sekaligus.</figcaption></figure>
+<p>Format kode yang dikenali:</p>
+<ul>
+<li><code>6204010005</code> (10 digit): desa</li>
+<li><code>6204030006000200</code> (16 digit) atau 14 digit tanpa sub: SLS dan SubSLS. Hasilnya nama desa beserta RT dan SubSLS-nya</li>
+<li><code>6204010</code> (7 digit) atau <code>010</code> (3 digit): kecamatan</li>
+<li><code>010005</code> (6 digit, tanpa 6204): desa</li>
+<li><code>6204</code>: Kabupaten Barito Selatan</li>
+</ul>
+<p>Kode yang tidak dikenali ditandai dengan alasannya, misalnya awalan bukan 6204 atau desa yang belum ada di data.</p>
+</div></details>
+
+<details id="assign" open><summary>3. Assign mitra</summary><div class="in">
+<p>Tab ini menyusun tabel assign dengan kolom PROVINSI, KABUPATEN/KOTA, KECAMATAN, DESA, SLS, SUBSLS, Email Pengawas, dan Email Pencacah, siap diunduh sebagai Excel.</p>
+<h3>Langkah 1. Isi email</h3>
+<p>Isi <b>Email pengawas</b> dan <b>Email pencacah</b>. Email pengawas diingat untuk penggunaan berikutnya.</p>
+<figure><img src="gambar/03-assign-isian.png" alt="Isian email pengawas, email pencacah, kecamatan, dan desa"><figcaption>Gambar 3. Isian email serta pilihan kecamatan dan desa.</figcaption></figure>
+<h3>Langkah 2. Pilih kecamatan dan desa</h3>
+<p>Daftar SLS desa itu muncul sebagai kotak centang.</p>
+<h3>Langkah 3. Pilih SLS</h3>
+<ul>
+<li>Centang kotak satu per satu, atau klik <b>Pilih semua</b>.</li>
+<li>Cara cepat: ketik <code>2,3,4</code> atau <code>2-6</code> (campuran <code>2,5-8</code> juga bisa) lalu klik <b>Pilih</b>.</li>
+<li>Kalau ada RT yang tidak ada di daftar desa itu, PATOK memberi peringatan dan tidak memilihnya.</li>
+</ul>
+<figure><img src="gambar/04-assign-pilih-sls.png" alt="Kotak SLS yang dicentang dan kolom pilih cepat"><figcaption>Gambar 4. Memilih SLS dengan centang atau ketikan cepat.</figcaption></figure>
+<h3>Langkah 4. Atur SubSLS (kalau ada)</h3>
+<p>Sebagian SLS punya lebih dari satu SubSLS. Pada SLS seperti itu muncul pilihan <code>sub: 01 02</code> di bawah nomornya. Semua sub tercentang secara default, cabut yang tidak diperlukan.</p>
+<figure><img src="gambar/05-assign-sub-sls.png" alt="Kotak SLS dengan pilihan SubSLS"><figcaption>Gambar 5. SLS dengan beberapa SubSLS.</figcaption></figure>
+<h3>Langkah 5. Tambahkan ke tabel</h3>
+<p>Klik <b>Tambahkan ke tabel</b>. Baris baru muncul di tabel, lengkap dengan kedua email. Ulangi langkah 1 sampai 5 untuk pencacah atau desa berikutnya. Tombol <b>×</b> di ujung baris menghapus baris itu.</p>
+<figure><img src="gambar/06-assign-tabel.png" alt="Tabel hasil assign"><figcaption>Gambar 6. Tabel hasil assign.</figcaption></figure>
+<h3>Langkah 6. Unduh</h3>
+<ul>
+<li><b>Unduh Excel</b>: file <code>assign_patok.xlsx</code> dengan kolom kode sebagai teks, jadi nol di depan tidak hilang.</li>
+<li><b>Salin</b>: menyalin tabel untuk ditempel ke Excel.</li>
+<li><b>Impor file Pencacah</b>: memasukkan file assign lama (format yang sama) untuk dilanjutkan atau dicek.</li>
+</ul>
+<div class="tip">Unduh Excel dan Impor memerlukan koneksi internet (memuat library dari internet). Tombol Salin tetap jalan tanpa itu.</div>
+</div></details>
+
+<details id="bingung"><summary>4. Hal yang sering membingungkan</summary><div class="in">
+<h3>Baris merah di tabel</h3>
+<p>Artinya SLS dan SubSLS yang sama diberikan ke lebih dari satu pencacah. Hapus salah satunya dengan tombol ×.</p>
+<figure><img src="gambar/07-assign-bentrok.png" alt="Dua baris merah karena bentrok"><figcaption>Gambar 7. Baris yang bentrok ditandai merah.</figcaption></figure>
+<h3>Cek cakupan</h3>
+<p>Buka bagian <b>Cek cakupan</b> di bawah tabel untuk melihat SLS reguler mana yang belum diassign di tiap desa.</p>
+<figure><img src="gambar/08-assign-cakupan.png" alt="Bagian cek cakupan terbuka"><figcaption>Gambar 8. Daftar SLS yang belum diassign.</figcaption></figure>
+<h3>Desa tanpa data SLS, atau butuh SubSLS khusus</h3>
+<p>Klik tombol <b>Tambah manual</b> (di samping <b>Pilih dari daftar</b>) untuk mengisi RT dan SubSLS sendiri. Ini berlaku untuk desa mana pun, dan wajib dipakai untuk desa yang tidak ada di daftar SLS. Isi RT (misalnya <code>2,3,4</code>) dan SubSLS (misalnya <code>0-3</code> menjadi 00, 01, 02, 03).</p>
+<figure><img src="gambar/09-assign-manual.png" alt="Mode input manual RT dan SubSLS"><figcaption>Gambar 9. Mode Tambah manual.</figcaption></figure>
+<div class="tip warn">Di mode manual PATOK tidak bisa memastikan RT itu benar-benar ada. Periksa kembali sebelum diunduh.</div>
+<h3>SLS khusus</h3>
+<p>SLS berawalan 1, 2, 5, dan 6 (misalnya 2001) disembunyikan secara default. Centang <b>tampilkan SLS khusus</b> untuk memunculkannya.</p>
+<h3>Nol di depan hilang di Excel</h3>
+<p>Kalau Anda memakai tombol <b>Salin</b>, format dulu kolom tujuan sebagai <b>Text</b> sebelum menempel. Tombol <b>Unduh Excel</b> tidak punya masalah ini.</p>
+</div></details>
+
+<details id="tanya"><summary>5. Tanya jawab</summary><div class="in">
+<h3>Di mana data tabel assign disimpan?</h3>
+<p>Hanya di browser perangkat Anda. Tidak dikirim ke mana pun dan tidak ikut ke GitHub.</p>
+<h3>Tabel saya hilang.</h3>
+<p>Kemungkinan cache atau data situs browser dibersihkan, atau Anda membuka dari browser atau perangkat lain. Unduh Excel secara berkala sebagai cadangan, lalu pakai <b>Impor file Pencacah</b> untuk memulihkannya.</p>
+<h3>Desa atau SLS yang saya cari tidak ada.</h3>
+<p>Data berasal dari daftar wilayah yang tersedia. Desa Jenamas 001 sampai 004 belum tercatat. Gunakan input manual sampai datanya dilengkapi.</p>
+<h3>Bisa dipakai di HP?</h3>
+<p>Bisa. Tampilan menyesuaikan layar, dan tabel bisa digeser ke samping.</p>
+</div></details>
+<p class="foot">PATOK · Kode wilayah Kabupaten Barito Selatan (6204)</p>
+</main>
+<script>
+(function(){
+ function miss(img){
+  if(img.dataset.done)return;img.dataset.done=1;
+  const d=document.createElement("div");d.className="missing";
+  d.innerHTML="Gambar belum tersedia<br><code></code>";d.querySelector("code").textContent=img.getAttribute("src");
+  img.replaceWith(d);
+ }
+ document.querySelectorAll("figure img").forEach(i=>{
+  i.addEventListener("error",()=>miss(i));
+  if(i.complete&&i.naturalWidth===0)miss(i);
+ });
+ document.querySelectorAll("nav.toc a").forEach(a=>a.addEventListener("click",()=>{
+  const t=document.querySelector(a.getAttribute("href"));if(t&&t.tagName==="DETAILS")t.open=true;
+ }));
+})();
+</script>
+</body></html>
