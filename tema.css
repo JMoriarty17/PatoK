@@ -1,0 +1,32 @@
+/* PATOK - warna, huruf, dan sudut. Ubah nilainya di sini, lalu refresh halaman.
+   Dipakai oleh index.html dan panduan.html. */
+
+/* ===== Mode terang ===== */
+:root{
+  --bg:#ffffff;     /* latar halaman */
+  --card:#ffffff;   /* latar kolom isian dan kotak SLS */
+  --ink:#1c2a28;    /* warna teks, garis tebal, tombol utama */
+  --mute:#5f6b69;   /* teks sekunder (keterangan kecil) */
+  --line:#dcdfe0;   /* garis pemisah tipis */
+  --hi:#eef3f1;     /* sorotan: baris kecamatan, kotak SLS terpilih */
+  --kab:#7b8582;    /* warna kode kabupaten (6204) */
+  --kec:#1f6a5c;    /* warna kode kecamatan, aksen tab aktif */
+  --des:#b4421a;    /* warna kode desa, peringatan, baris bentrok */
+  --r:3px;          /* kebulatan sudut tombol dan kolom */
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;                 /* huruf judul */
+  --sans:"IBM Plex Sans",system-ui,Arial,sans-serif;                  /* huruf isi */
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;             /* huruf kode */
+}
+
+/* ===== Mode gelap (otomatis mengikuti perangkat) ===== */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121817;--card:#182120;--ink:#ece6d2;--mute:#a2a08f;--line:#2f3a37;--hi:#1f2d2b;
+    --kab:#8f8a78;--kec:#58c1ad;--des:#f0915a;color-scheme:dark;
+  }
+}
+/* Mode gelap lewat tombol "Mode gelap" (nilainya harus sama dengan blok di atas) */
+:root[data-theme="dark"]{
+  --bg:#121817;--card:#182120;--ink:#ece6d2;--mute:#a2a08f;--line:#2f3a37;--hi:#1f2d2b;
+  --kab:#8f8a78;--kec:#58c1ad;--des:#f0915a;color-scheme:dark;
+}
