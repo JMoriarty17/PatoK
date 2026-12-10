@@ -1,261 +1,868 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PATOK · Kode Wilayah Barito Selatan</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="theme-color" content="#1f4d45">
-<meta name="description" content="PATOK: patokan kode wilayah Kabupaten Barito Selatan (6204). Cari kode dari nama desa/kecamatan atau cek nama dari kode.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<script>try{var _t=localStorage.getItem("patok.theme");if(_t)document.documentElement.dataset.theme=_t}catch(e){}</script>
-<link rel="stylesheet" href="tema.css">
-<style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-.hide{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--sans)}
-main{max-width:960px;margin:0 auto;padding:16px 18px 56px}
-main.wide{max-width:1060px}
-button,input,select,textarea{font-family:inherit}
-:focus-visible{outline:3px solid var(--kec);outline-offset:2px}
-.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0 14px;margin:0 0 14px;border-bottom:3px double var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='90' viewBox='0 0 360 90' fill='none' stroke='%23808b88' stroke-opacity='.25'%3E%3Cpath d='M0 70c40-30 80 20 130-6s90-40 150-10 60 6 80-6'/%3E%3Cpath d='M0 58c40-28 80 18 130-6s90-36 150-8 60 6 80-6'/%3E%3Cpath d='M0 46c40-26 80 16 130-6s90-32 150-6 60 6 80-6'/%3E%3Cpath d='M0 34c40-24 80 14 130-6s90-28 150-4 60 6 80-6'/%3E%3C/svg%3E") right bottom/340px auto no-repeat}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{display:flex;flex:none}
-h1{font:700 2rem/1 var(--serif);letter-spacing:.04em;margin:0}
-.tag{margin:4px 0 0;color:var(--mute);font-size:.85rem}
-.nav{display:flex;gap:14px;align-items:center}
-.lnk{font:600 .82rem var(--sans);color:var(--ink);background:none;border:0;border-bottom:1.5px solid var(--ink);padding:2px 0;cursor:pointer;text-decoration:none}
-.legend{font:500 .8rem var(--mono);color:var(--mute);margin:0 0 14px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.legend .seg{font-size:1rem;font-weight:600}
-.k1{color:var(--kab)}.k2{color:var(--kec)}.k3{color:var(--des)}.k4{color:var(--ink)}.k5{color:var(--mute)}
-.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:0 0 18px;overflow-x:auto}
-.tab{font:600 .95rem var(--sans);padding:8px 0;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);cursor:pointer;white-space:nowrap;margin-bottom:-1px}
-.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--kec)}
-input[type=search]{width:100%;font-size:1.05rem;padding:12px 14px;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--card);color:var(--ink)}
-.split{display:grid;grid-template-columns:210px 1fr;gap:28px;margin-top:16px;align-items:start}
-.chips{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
-.chip{display:flex;gap:10px;align-items:baseline;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:9px 6px;font-size:.9rem;cursor:pointer}
-.chip b{font:500 .8rem var(--mono);color:var(--kec);min-width:2.4em}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.chip[aria-pressed=true] b{color:var(--bg)}
-.count{font:500 .78rem var(--mono);color:var(--mute);margin:0 0 8px;min-height:1.2em}
-.list,.res{border-top:2px solid var(--ink)}
-.row{display:grid;grid-template-columns:11.5ch minmax(0,1fr) auto;grid-template-areas:"code nm copy";align-items:center;gap:4px 18px;padding:10px 6px;border-bottom:1px solid var(--line)}
-.res .row{grid-template-columns:18ch minmax(0,1fr);grid-template-areas:"code nm"}
-.row.kecrow{background:var(--hi)}
-.row.bad{box-shadow:inset 4px 0 var(--des)}
-.code{grid-area:code;font:600 1.02rem var(--mono);white-space:nowrap}
-.code span{margin-right:.12em}
-.nm,.who{grid-area:nm;font-weight:600;min-width:0}
-.nm small,.who small{display:block;font-weight:400;color:var(--mute);font-size:.82rem}
-.copy{grid-area:copy;font-size:.78rem;font-weight:600;padding:5px 11px;border:1px solid var(--ink);border-radius:var(--r);background:none;color:var(--ink);cursor:pointer}
-.copy:hover{background:var(--ink);color:var(--bg)}
-.copy.ok{background:var(--kec);border-color:var(--kec);color:var(--bg)}
-.empty{padding:26px 10px;text-align:center;color:var(--mute)}
-.note{margin-top:22px;font-size:.82rem;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
-textarea{width:100%;min-height:130px;font:500 .98rem/1.5 var(--mono);padding:12px 14px;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--card);color:var(--ink);resize:vertical}
-.tools{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:8px 0 14px;flex-wrap:wrap}
-.warn{color:var(--des)}.ok{color:var(--kec)}
-.msg{font-size:.88rem;min-height:1.2em;margin:6px 0}
-.panel{border-top:2px solid var(--ink);padding:10px 0 4px;margin:0 0 16px}
-.lbl{font:600 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
-.fld{display:block;font-size:.74rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
-.fld input,.fld select,.qin{display:block;width:100%;margin-top:4px;font-size:1rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink);padding:9px 10px;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--card)}
-.qin{flex:1;min-width:160px;margin:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.mode{font-size:.88rem;font-weight:600;padding:7px 14px;border:1.5px solid var(--ink);border-radius:var(--r);background:none;color:var(--ink);cursor:pointer}
-.mode[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:8px 0}
-.gi{border:1px solid var(--line);border-radius:var(--r);padding:7px 9px;background:var(--card);font:500 .9rem var(--mono)}
-.gi label{display:flex;align-items:center;gap:7px;cursor:pointer}
-.gi.multi{grid-column:span 2}
-.gi.taken{border-left:4px solid var(--des)}
-.gi:has(input[data-main]:checked){background:var(--hi);border-color:var(--kec)}
-.subs{display:flex;gap:10px;flex-wrap:wrap;margin-top:5px;font:400 .78rem var(--sans);color:var(--mute)}
-.subs label{gap:4px}
-.btn{font-size:.92rem;font-weight:600;padding:9px 16px;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--ink);color:var(--bg);cursor:pointer}
-.btn.alt{background:none;color:var(--ink)}
-.btn.danger{background:none;color:var(--des);border-color:var(--des)}
-.tw{overflow:auto;border:1px solid var(--ink);max-height:430px;background:var(--card)}
-table.t{border-collapse:collapse;width:100%;font:500 .82rem var(--mono)}
-table.t th,table.t td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-table.t th{position:sticky;top:0;background:var(--ink);color:var(--bg);font-size:.7rem;letter-spacing:.07em}
-table.t tr.bad td{background:color-mix(in srgb,var(--des) 18%,transparent)}
-.x{border:0;background:none;color:var(--mute);font-size:1.1rem;cursor:pointer}
-.sum{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.sum span{font:500 .78rem var(--mono);border:1px solid var(--ink);padding:2px 9px}
-details{margin:14px 0}summary{cursor:pointer;font-weight:600}
-details ul{margin:8px 0;padding-left:18px;font-size:.88rem}
-@media (max-width:760px){
- .split{grid-template-columns:1fr;gap:14px}
- .chips{flex-direction:row;overflow-x:auto;border-top:0;gap:6px;padding-bottom:4px}
- .chip{border:1px solid var(--ink);white-space:nowrap;padding:6px 10px}
- .chip b{display:none}
-}
-@media (max-width:560px){
- h1{font-size:1.7rem}
- .two{grid-template-columns:1fr}
- .row{grid-template-columns:1fr auto;grid-template-areas:"code copy" "nm nm"}
- .res .row{grid-template-columns:1fr;grid-template-areas:"code" "nm"}
-}
-</style></head><body><main id="main">
-<header class="mast"><div class="brand"><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="46" height="46"><rect width="64" height="64" rx="10" fill="#1f4d45"/><polygon points="23,8 41,8 41,46 32,58 23,46" fill="#ffffff"/><rect x="23" y="13" width="18" height="6" fill="#8a8070"/><rect x="23" y="22" width="18" height="6" fill="#3a8f80"/><rect x="23" y="31" width="18" height="6" fill="#b4421a"/></svg></span><div><h1>PATOK</h1><p class="tag">Patokan kode wilayah · Kab. Barito Selatan</p></div></div>
-<div class="nav"><a class="lnk guide" href="panduan.html">Panduan</a><button class="themebtn" id="th" type="button" aria-label="Ganti ke mode gelap" title="Ganti ke mode gelap"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
-<p class="legend"><span class="seg"><b class="k1">6204</b> <b class="k2">010</b> <b class="k3">005</b></span><span>kabupaten · kecamatan · desa</span></p>
-<div class="tabs" role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true" type="button">Nama ke kode</button><button class="tab" role="tab" id="t2" aria-selected="false" type="button">Kode ke nama</button><button class="tab" role="tab" id="t3" aria-selected="false" type="button">Assign mitra</button></div>
-<section id="v1">
-<input type="search" id="q" placeholder="Contoh: tampulang, jenamas, 6204030" autocomplete="off" aria-label="Cari wilayah">
-<div class="split"><div class="chips" id="chips"></div>
-<div><div class="count" id="cnt" aria-live="polite"></div>
-<div class="list" id="list"></div></div></div>
-</section>
-<section id="v2" class="hide">
-<textarea id="codes" placeholder="Tempel satu atau banyak kode, satu per baris. Contoh:&#10;6204010005&#10;6204040012&#10;6204030" aria-label="Kode wilayah"></textarea>
-<div class="tools"><span class="count" id="cnt2" aria-live="polite">Bisa kode desa (10 digit), SLS (14 atau 16 digit), kecamatan (7 digit), atau tanpa 6204 (6 digit).</span><button type="button" class="copy" id="cp2">Salin hasil</button></div>
-<div class="res" id="res"></div>
-</section>
-<section id="v3" class="hide">
-<div class="panel"><h2 class="lbl">1 · Email</h2><div class="two">
- <label class="fld">Email pengawas<input id="a-sup" type="email" placeholder="email pengawas" autocomplete="off"></label>
- <label class="fld">Email pencacah<input id="a-cnc" type="email" placeholder="email pencacah" autocomplete="off"></label>
-</div></div>
-<div class="panel"><h2 class="lbl">2 · Wilayah dan SLS</h2>
- <div class="two">
-  <label class="fld">Kecamatan<select id="a-kec"></select></label>
-  <label class="fld">Desa<select id="a-desa"></select></label>
- </div>
- <div class="bar"><button type="button" class="mode" id="a-m1" aria-pressed="true">Pilih dari daftar</button><button type="button" class="mode" id="a-m2" aria-pressed="false">Tambah manual</button></div>
- <p class="msg warn hide" id="a-nodata">Desa ini tidak ada di daftar SLS. Pilih &quot;Tambah manual&quot; untuk mengisi RT dan SubSLS.</p>
- <div id="a-gridwrap">
-  <div class="bar"><button type="button" class="btn alt" id="a-all">Pilih semua</button><button type="button" class="btn alt" id="a-none">Kosongkan</button>
-  <label><input type="checkbox" id="a-special"> tampilkan SLS khusus (1xxx, 2xxx, 5xxx, 6xxx)</label><span class="count" id="a-count"></span></div>
-  <div class="bar"><input type="search" id="a-quick" class="qin" placeholder="Cepat: 2,3,4 atau 2-6"><button type="button" class="btn alt" id="a-qgo">Pilih</button></div>
-  <div class="msg" id="a-qmsg"></div>
-  <div class="grid" id="a-grid"></div>
- </div>
- <div id="a-manual" class="hide two">
-  <label class="fld">RT / SLS<input id="a-rt" placeholder="2,3,4 atau 2-6"></label>
-  <label class="fld">SubSLS<input id="a-subin" placeholder="0-3 berarti 00,01,02,03" value="0"></label>
- </div>
- <div class="bar"><button type="button" class="btn" id="a-add">Tambahkan ke tabel</button></div>
- <div class="msg" id="a-msg" aria-live="polite"></div>
-</div>
-<h2 class="lbl">3 · Hasil</h2>
-<div class="sum" id="a-sum"></div>
-<div class="tw"><table class="t"><thead><tr><th>PROVINSI</th><th>KAB</th><th>KEC</th><th>DESA</th><th>SLS</th><th>SUBSLS</th><th>Email Pengawas</th><th>Email Pencacah</th><th></th></tr></thead><tbody id="a-body"></tbody></table></div>
-<div class="bar"><button type="button" class="btn" id="a-xlsx">Unduh Excel</button><button type="button" class="btn alt" id="a-copy">Salin</button>
-<label class="btn alt" style="cursor:pointer">Impor file Pencacah<input type="file" id="a-file" accept=".xlsx,.xls,.csv" style="display:none"></label>
-<button type="button" class="btn danger" id="a-clear">Hapus semua</button></div>
-<div class="msg" id="a-msg2" aria-live="polite"></div>
-<details><summary id="a-covsum">Cek cakupan</summary><div id="a-cov"></div></details>
-<p class="note">Tabel disimpan di browser ini saja (tidak dikirim ke mana pun). Baris merah: SLS yang sama diberikan ke lebih dari satu pencacah.</p>
-</section>
+<html lang="id">
 
-</main>
-<script src="data.js"></script>
-<script>
-const KN=Object.fromEntries(DATA.kec.map(k=>[k[0],k[1]]));
-let sel="";
-const q=document.getElementById("q"),list=document.getElementById("list"),cnt=document.getElementById("cnt"),chips=document.getElementById("chips");
-const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-const segAll=t=>[[0,4,"k1"],[4,7,"k2"],[7,10,"k3"],[10,14,"k4"],[14,16,"k5"]].filter(p=>t.length>p[0]).map(p=>`<span class="${p[2]}">${t.slice(p[0],p[1])}</span>`).join("");
-const seg=(a,b,c)=>`<span class="k1">6204</span><span class="k2">${a}</span>`+(c?`<span class="k3">${b}</span>`:"");
-function build(){
- chips.innerHTML=`<button type="button" class="chip" data-k="" aria-pressed="${sel===""}">Semua</button>`+
- DATA.kec.map(k=>`<button type="button" class="chip" data-k="${k[0]}" aria-pressed="${sel===k[0]}"><b>${k[0]}</b>${esc(k[1])}</button>`).join("");
-}
-function render(){
- const t=q.value.trim().toLowerCase().replace(/\s+/g," ");
- const tn=t.replace(/[\[\]]/g,"");
- const rows=[];
- DATA.kec.forEach(([kk,nm])=>{
-  if(sel&&sel!==kk)return;
-  const full="6204"+kk;
-  if(!tn||nm.toLowerCase().includes(tn)||full.includes(tn)) rows.push({kec:1,kk,nm,full});
- });
- DATA.desa.forEach(([kk,dd,nm])=>{
-  if(sel&&sel!==kk)return;
-  const full="6204"+kk+dd;
-  const hay=(nm+" "+KN[kk]+" "+full+" "+dd).toLowerCase();
-  if(!tn||tn.split(" ").every(w=>hay.includes(w))) rows.push({kk,dd,nm,full});
- });
- const nd=rows.filter(r=>!r.kec).length,nk=rows.length-nd;
- cnt.textContent=`${nk} kecamatan, ${nd} desa`;
- if(!rows.length){list.innerHTML='<div class="empty">Tidak ada yang cocok. Coba kata lain atau sebagian kode.</div>';return}
- list.innerHTML=rows.map(r=>`<div class="row${r.kec?" kecrow":""}"><div class="code">${seg(r.kk,r.dd,!r.kec)}</div><div class="nm">${esc(r.nm)}<small>${r.kec?"Kecamatan":"Kec. "+esc(KN[r.kk])}</small></div><button type="button" class="copy" data-c="${r.full}">Salin</button></div>`).join("");
-}
-list.addEventListener("click",e=>{
- const b=e.target.closest(".copy");if(!b)return;
- const done=()=>{b.textContent="Tersalin";b.classList.add("ok");setTimeout(()=>{b.textContent="Salin";b.classList.remove("ok")},1200)};
- try{navigator.clipboard.writeText(b.dataset.c).then(done,fb)}catch(_){fb()}
- function fb(){const a=document.createElement("textarea");a.value=b.dataset.c;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(_){}a.remove()}
-});
-chips.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;sel=c.dataset.k;build();render()});
-q.addEventListener("input",render);
-(function(){
- const b=document.getElementById("th"),r=document.documentElement;
- const label=()=>{const t=r.dataset.theme==="dark"?"Ganti ke mode terang":"Ganti ke mode gelap";b.setAttribute("aria-label",t);b.title=t};
- label();
- b.addEventListener("click",()=>{
-  r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";
-  try{localStorage.setItem("patok.theme",r.dataset.theme)}catch(e){}
-  label();
- });
-})();
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>PATOK · Patokan Kode Wilayah Barito Selatan</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="theme-color" content="#1f4d45">
+    <meta name="description"
+        content="PATOK: patokan kode wilayah Kabupaten Barito Selatan (6204). Cari kode dari nama desa/kecamatan atau cek nama dari kode.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script>try { var _t = localStorage.getItem("patok.theme"); if (_t) document.documentElement.dataset.theme = _t } catch (e) { }</script>
+    <link rel="stylesheet" href="tema.css">
+    <style>
+        :root {
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            color-scheme: light
+        }
 
-const KD={};DATA.desa.forEach(d=>{KD[d[0]+d[1]]=d[2]});
-let lastTsv="";
-function decode(raw){
- const t=raw.replace(/\D/g,"");
- if(!t)return null;
- let kab="6204",kk,dd;
- if(t.length===16||t.length===14||t.length===12){
-  let k,d,s,b;
-  if(t.length===12){k=t.slice(0,3);d=t.slice(3,6);s=t.slice(6,10);b=t.slice(10)}
-  else{if(t.slice(0,4)!==kab)return {bad:"Awalan "+t.slice(0,4)+" bukan Barito Selatan (6204)"};k=t.slice(4,7);d=t.slice(7,10);s=t.slice(10,14);b=t.length===16?t.slice(14):""}
-  if(!KN[k])return {bad:"Kode kecamatan "+k+" tidak ditemukan"};
-  if(!KD[k+d])return {bad:"Desa "+d+" di Kec. "+KN[k]+" belum ada di data",kec:KN[k]};
-  const rt=s[0]==="0"?"RT "+(+s):"SLS khusus";
-  let note="";const L=(typeof SLS!=="undefined")&&SLS[kab+k+d];
-  if(L){if(!L[s])note="SLS ini tidak ada di daftar WSS";else if(b&&!L[s].includes(b))note="SubSLS "+b+" tidak ada di daftar WSS (tersedia: "+L[s].join(", ")+")"}
-  return {lv:"SLS",nm:KD[k+d],sub:rt+" (SLS "+s+")"+(b?", SubSLS "+b:"")+" · Kec. "+KN[k],full:kab+k+d+s+b,kec:KN[k],sls:s,ss:b,note};
- }
- if(t.length===4){return t==="6204"?{kab:1,lv:"Kabupaten",nm:"BARITO SELATAN",sub:"Kalimantan Tengah"}:{bad:"Kode kabupaten "+t+" bukan Barito Selatan (6204)"}}
- if(t.length===10||t.length===7){ if(t.slice(0,4)!==kab)return {bad:"Awalan "+t.slice(0,4)+" bukan Barito Selatan (6204)"}; kk=t.slice(4,7); dd=t.slice(7)}
- else if(t.length===6){kk=t.slice(0,3);dd=t.slice(3)}
- else if(t.length===3){kk=t;dd=""}
- else return {bad:"Panjang kode tidak dikenal ("+t.length+" digit). Pakai 16, 14, 12, 10, 7, 6, atau 3 digit"};
- if(!KN[kk])return {bad:"Kode kecamatan "+kk+" tidak ditemukan"};
- if(!dd)return {lv:"Kecamatan",nm:KN[kk],sub:"Kab. Barito Selatan",full:kab+kk};
- if(!KD[kk+dd])return {bad:"Desa "+dd+" di Kec. "+KN[kk]+" belum ada di data",kec:KN[kk]};
- return {lv:"Desa",nm:KD[kk+dd],sub:"Kec. "+KN[kk]+", Kab. Barito Selatan",full:kab+kk+dd,kec:KN[kk]};
-}
-function renderCodes(){
- const toks=document.getElementById("codes").value.split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean);
- const out=document.getElementById("res");let ok=0,bad=0;const tsv=["Kode\tLevel\tNama\tKecamatan\tSLS\tSubSLS"];
- out.innerHTML=toks.map(raw=>{
-  const r=decode(raw);
-  if(!r||r.bad){bad++;tsv.push(raw+"\tTidak ditemukan\t"+(r?r.bad:"")+"\t\t\t");return `<div class="row bad"><div class="code">${esc(raw.replace(/\D/g,"")||raw)}</div><div class="who">Tidak ditemukan<small>${esc(r?r.bad:"Kode kosong")}</small></div></div>`}
-  ok++;tsv.push((r.full||raw.replace(/\D/g,""))+"\t"+r.lv+"\t"+r.nm+"\t"+(r.kec||"")+"\t"+(r.sls||"")+"\t"+(r.ss||""));
-  return `<div class="row${r.lv==="Kecamatan"?" kecrow":""}"><div class="code">${segAll(raw.replace(/\D/g,""))}</div><div class="who">${esc(r.nm)}<small>${esc(r.lv)} · ${esc(r.sub)}${r.note?` · <span class="warn">${esc(r.note)}</span>`:""}</small></div></div>`}).join("");
- lastTsv=tsv.join("\n");
- document.getElementById("cnt2").textContent=toks.length?`${ok} cocok, ${bad} tidak ditemukan`:"Bisa kode desa (10 digit), SLS (14 atau 16 digit), kecamatan (7 digit), atau tanpa 6204 (6 digit).";
-}
-document.getElementById("codes").addEventListener("input",renderCodes);
-document.getElementById("cp2").addEventListener("click",function(){
- if(!lastTsv)return;const b=this;
- const done=()=>{b.textContent="Tersalin";b.classList.add("ok");setTimeout(()=>{b.textContent="Salin hasil";b.classList.remove("ok")},1200)};
- try{navigator.clipboard.writeText(lastTsv).then(done)}catch(_){}
-});
-function tab(n){
- [1,2,3].forEach(i=>{document.getElementById("v"+i).classList.toggle("hide",n!==i);document.getElementById("t"+i).setAttribute("aria-selected",n===i)});
- document.getElementById("main").classList.toggle("wide",n===3);
- if(n===1)q.focus();else if(n===2)document.getElementById("codes").focus();
-}
-[1,2,3].forEach(i=>{document.getElementById("t"+i).onclick=()=>tab(i)});
-build();render();
-</script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="sls.js"></script>
-<script src="assign.js"></script>
-</body></html>
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        .hide {
+            display: none !important
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 15.5px/1.55 var(--sans)
+        }
+
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 16px 18px 56px
+        }
+
+        main.wide {
+            max-width: 1060px
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--kec);
+            outline-offset: 2px
+        }
+
+        .mast {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 8px 0 14px;
+            margin: 0 0 14px;
+            border-bottom: 3px double var(--ink);
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='90' viewBox='0 0 360 90' fill='none' stroke='%23808b88' stroke-opacity='.25'%3E%3Cpath d='M0 70c40-30 80 20 130-6s90-40 150-10 60 6 80-6'/%3E%3Cpath d='M0 58c40-28 80 18 130-6s90-36 150-8 60 6 80-6'/%3E%3Cpath d='M0 46c40-26 80 16 130-6s90-32 150-6 60 6 80-6'/%3E%3Cpath d='M0 34c40-24 80 14 130-6s90-28 150-4 60 6 80-6'/%3E%3C/svg%3E") right bottom/340px auto no-repeat
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .logo {
+            display: flex;
+            flex: none
+        }
+
+        h1 {
+            font: 700 2rem/1 var(--serif);
+            letter-spacing: .04em;
+            margin: 0
+        }
+
+        .tag {
+            margin: 4px 0 0;
+            color: var(--mute);
+            font-size: .85rem
+        }
+
+        .nav {
+            display: flex;
+            gap: 14px;
+            align-items: center
+        }
+
+        .lnk {
+            font: 600 .82rem var(--sans);
+            color: var(--ink);
+            background: none;
+            border: 0;
+            border-bottom: 1.5px solid var(--ink);
+            padding: 2px 0;
+            cursor: pointer;
+            text-decoration: none
+        }
+
+        .legend {
+            font: 500 .8rem var(--mono);
+            color: var(--mute);
+            margin: 0 0 14px;
+            display: flex;
+            gap: 8px;
+            align-items: baseline;
+            flex-wrap: wrap
+        }
+
+        .legend .seg {
+            font-size: 1rem;
+            font-weight: 600
+        }
+
+        .k1 {
+            color: var(--kab)
+        }
+
+        .k2 {
+            color: var(--kec)
+        }
+
+        .k3 {
+            color: var(--des)
+        }
+
+        .k4 {
+            color: var(--ink)
+        }
+
+        .k5 {
+            color: var(--mute)
+        }
+
+        .tabs {
+            display: flex;
+            gap: 24px;
+            border-bottom: 1px solid var(--line);
+            margin: 0 0 18px;
+            overflow-x: auto
+        }
+
+        .tab {
+            font: 600 .95rem var(--sans);
+            padding: 8px 0;
+            border: 0;
+            border-bottom: 3px solid transparent;
+            background: none;
+            color: var(--mute);
+            cursor: pointer;
+            white-space: nowrap;
+            margin-bottom: -1px
+        }
+
+        .tab[aria-selected=true] {
+            color: var(--ink);
+            border-bottom-color: var(--kec)
+        }
+
+        input[type=search] {
+            width: 100%;
+            font-size: 1.05rem;
+            padding: 12px 14px;
+            border: 1.5px solid var(--ink);
+            border-radius: var(--r);
+            background: var(--card);
+            color: var(--ink)
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 210px 1fr;
+            gap: 28px;
+            margin-top: 16px;
+            align-items: start
+        }
+
+        .chips {
+            display: flex;
+            flex-direction: column;
+            border-top: 2px solid var(--ink)
+        }
+
+        .chip {
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+            text-align: left;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            background: none;
+            color: var(--ink);
+            padding: 9px 6px;
+            font-size: .9rem;
+            cursor: pointer
+        }
+
+        .chip b {
+            font: 500 .8rem var(--mono);
+            color: var(--kec);
+            min-width: 2.4em
+        }
+
+        .chip[aria-pressed=true] {
+            background: var(--ink);
+            color: var(--bg)
+        }
+
+        .chip[aria-pressed=true] b {
+            color: var(--bg)
+        }
+
+        .count {
+            font: 500 .78rem var(--mono);
+            color: var(--mute);
+            margin: 0 0 8px;
+            min-height: 1.2em
+        }
+
+        .list,
+        .res {
+            border-top: 2px solid var(--ink)
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 11.5ch minmax(0, 1fr) auto;
+            grid-template-areas: "code nm copy";
+            align-items: center;
+            gap: 4px 18px;
+            padding: 10px 6px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .res .row {
+            grid-template-columns: 18ch minmax(0, 1fr);
+            grid-template-areas: "code nm"
+        }
+
+        .row.kecrow {
+            background: var(--hi)
+        }
+
+        .row.bad {
+            box-shadow: inset 4px 0 var(--des)
+        }
+
+        .code {
+            grid-area: code;
+            font: 600 1.02rem var(--mono);
+            white-space: nowrap
+        }
+
+        .code span {
+            margin-right: .12em
+        }
+
+        .nm,
+        .who {
+            grid-area: nm;
+            font-weight: 600;
+            min-width: 0
+        }
+
+        .nm small,
+        .who small {
+            display: block;
+            font-weight: 400;
+            color: var(--mute);
+            font-size: .82rem
+        }
+
+        .copy {
+            grid-area: copy;
+            font-size: .78rem;
+            font-weight: 600;
+            padding: 5px 11px;
+            border: 1px solid var(--ink);
+            border-radius: var(--r);
+            background: none;
+            color: var(--ink);
+            cursor: pointer
+        }
+
+        .copy:hover {
+            background: var(--ink);
+            color: var(--bg)
+        }
+
+        .copy.ok {
+            background: var(--kec);
+            border-color: var(--kec);
+            color: var(--bg)
+        }
+
+        .empty {
+            padding: 26px 10px;
+            text-align: center;
+            color: var(--mute)
+        }
+
+        .note {
+            margin-top: 22px;
+            font-size: .82rem;
+            color: var(--mute);
+            border-top: 1px solid var(--line);
+            padding-top: 12px
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 130px;
+            font: 500 .98rem/1.5 var(--mono);
+            padding: 12px 14px;
+            border: 1.5px solid var(--ink);
+            border-radius: var(--r);
+            background: var(--card);
+            color: var(--ink);
+            resize: vertical
+        }
+
+        .tools {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            margin: 8px 0 14px;
+            flex-wrap: wrap
+        }
+
+        .warn {
+            color: var(--des)
+        }
+
+        .ok {
+            color: var(--kec)
+        }
+
+        .msg {
+            font-size: .88rem;
+            min-height: 1.2em;
+            margin: 6px 0
+        }
+
+        .panel {
+            border-top: 2px solid var(--ink);
+            padding: 10px 0 4px;
+            margin: 0 0 16px
+        }
+
+        .lbl {
+            font: 600 .72rem var(--mono);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--mute);
+            margin: 0 0 10px
+        }
+
+        .fld {
+            display: block;
+            font-size: .74rem;
+            font-weight: 600;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            color: var(--mute);
+            margin: 0 0 8px
+        }
+
+        .fld input,
+        .fld select,
+        .qin {
+            display: block;
+            width: 100%;
+            margin-top: 4px;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 0;
+            text-transform: none;
+            color: var(--ink);
+            padding: 9px 10px;
+            border: 1.5px solid var(--ink);
+            border-radius: var(--r);
+            background: var(--card)
+        }
+
+        .qin {
+            flex: 1;
+            min-width: 160px;
+            margin: 0
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 10px 0
+        }
+
+        .mode {
+            font-size: .88rem;
+            font-weight: 600;
+            padding: 7px 14px;
+            border: 1.5px solid var(--ink);
+            border-radius: var(--r);
+            background: none;
+            color: var(--ink);
+            cursor: pointer
+        }
+
+        .mode[aria-pressed=true] {
+            background: var(--ink);
+            color: var(--bg)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+            gap: 6px;
+            margin: 8px 0
+        }
+
+        .gi {
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 7px 9px;
+            background: var(--card);
+            font: 500 .9rem var(--mono)
+        }
+
+        .gi label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer
+        }
+
+        .gi.multi {
+            grid-column: span 2
+        }
+
+        .gi.taken {
+            border-left: 4px solid var(--des)
+        }
+
+        .gi:has(input[data-main]:checked) {
+            background: var(--hi);
+            border-color: var(--kec)
+        }
+
+        .subs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+            font: 400 .78rem var(--sans);
+            color: var(--mute)
+        }
+
+        .subs label {
+            gap: 4px
+        }
+
+        .btn {
+            font-size: .92rem;
+            font-weight: 600;
+            padding: 9px 16px;
+            border: 1.5px solid var(--ink);
+            border-radius: var(--r);
+            background: var(--ink);
+            color: var(--bg);
+            cursor: pointer
+        }
+
+        .btn.alt {
+            background: none;
+            color: var(--ink)
+        }
+
+        .btn.danger {
+            background: none;
+            color: var(--des);
+            border-color: var(--des)
+        }
+
+        .tw {
+            overflow: auto;
+            border: 1px solid var(--ink);
+            max-height: 430px;
+            background: var(--card)
+        }
+
+        table.t {
+            border-collapse: collapse;
+            width: 100%;
+            font: 500 .82rem var(--mono)
+        }
+
+        table.t th,
+        table.t td {
+            padding: 6px 10px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+            white-space: nowrap
+        }
+
+        table.t th {
+            position: sticky;
+            top: 0;
+            background: var(--ink);
+            color: var(--bg);
+            font-size: .7rem;
+            letter-spacing: .07em
+        }
+
+        table.t tr.bad td {
+            background: color-mix(in srgb, var(--des) 18%, transparent)
+        }
+
+        .x {
+            border: 0;
+            background: none;
+            color: var(--mute);
+            font-size: 1.1rem;
+            cursor: pointer
+        }
+
+        .sum {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin: 8px 0
+        }
+
+        .sum span {
+            font: 500 .78rem var(--mono);
+            border: 1px solid var(--ink);
+            padding: 2px 9px
+        }
+
+        details {
+            margin: 14px 0
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        details ul {
+            margin: 8px 0;
+            padding-left: 18px;
+            font-size: .88rem
+        }
+
+        @media (max-width:760px) {
+            .split {
+                grid-template-columns: 1fr;
+                gap: 14px
+            }
+
+            .chips {
+                flex-direction: row;
+                overflow-x: auto;
+                border-top: 0;
+                gap: 6px;
+                padding-bottom: 4px
+            }
+
+            .chip {
+                border: 1px solid var(--ink);
+                white-space: nowrap;
+                padding: 6px 10px
+            }
+
+            .chip b {
+                display: none
+            }
+        }
+
+        @media (max-width:560px) {
+            h1 {
+                font-size: 1.7rem
+            }
+
+            .two {
+                grid-template-columns: 1fr
+            }
+
+            .row {
+                grid-template-columns: 1fr auto;
+                grid-template-areas: "code copy" "nm nm"
+            }
+
+            .res .row {
+                grid-template-columns: 1fr;
+                grid-template-areas: "code" "nm"
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main id="main">
+        <header class="mast">
+            <div class="brand"><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 64 64" width="46" height="46">
+                        <rect width="64" height="64" rx="10" fill="#1f4d45" />
+                        <polygon points="23,8 41,8 41,46 32,58 23,46" fill="#ffffff" />
+                        <rect x="23" y="13" width="18" height="6" fill="#8a8070" />
+                        <rect x="23" y="22" width="18" height="6" fill="#3a8f80" />
+                        <rect x="23" y="31" width="18" height="6" fill="#b4421a" />
+                    </svg></span>
+                <div>
+                    <h1>PATOK</h1>
+                    <p class="tag">Patokan Kode wilayah · Kab. Barito Selatan</p>
+                </div>
+            </div>
+            <div class="nav"><a class="lnk guide" href="panduan.html">Panduan</a><button class="themebtn" id="th"
+                    type="button" aria-label="Ganti ke mode gelap" title="Ganti ke mode gelap"><svg class="moon"
+                        viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                    </svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                    </svg></button></div>
+        </header>
+        <p class="legend"><span class="seg"><b class="k1">6204</b> <b class="k2">010</b> <b
+                    class="k3">005</b></span><span>kabupaten · kecamatan · desa</span></p>
+        <div class="tabs" role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true" type="button">Nama
+                ke kode</button><button class="tab" role="tab" id="t2" aria-selected="false" type="button">Kode ke
+                nama</button><button class="tab" role="tab" id="t3" aria-selected="false" type="button">Assign
+                mitra</button></div>
+        <section id="v1">
+            <input type="search" id="q" placeholder="Contoh: tampulang, jenamas, 6204030" autocomplete="off"
+                aria-label="Cari wilayah">
+            <div class="split">
+                <div class="chips" id="chips"></div>
+                <div>
+                    <div class="count" id="cnt" aria-live="polite"></div>
+                    <div class="list" id="list"></div>
+                </div>
+            </div>
+        </section>
+        <section id="v2" class="hide">
+            <textarea id="codes"
+                placeholder="Tempel satu atau banyak kode, satu per baris. Contoh:&#10;6204010005&#10;6204040012&#10;6204030"
+                aria-label="Kode wilayah"></textarea>
+            <div class="tools"><span class="count" id="cnt2" aria-live="polite">Bisa kode desa (10 digit), SLS (14 atau
+                    16 digit), kecamatan (7 digit), atau tanpa 6204 (6 digit).</span><button type="button" class="copy"
+                    id="cp2">Salin hasil</button></div>
+            <div class="res" id="res"></div>
+        </section>
+        <section id="v3" class="hide">
+            <div class="panel">
+                <h2 class="lbl">1 · Email</h2>
+                <div class="two">
+                    <label class="fld">Email pengawas<input id="a-sup" type="email" placeholder="email pengawas"
+                            autocomplete="off"></label>
+                    <label class="fld">Email pencacah<input id="a-cnc" type="email" placeholder="email pencacah"
+                            autocomplete="off"></label>
+                </div>
+            </div>
+            <div class="panel">
+                <h2 class="lbl">2 · Wilayah dan SLS</h2>
+                <div class="two">
+                    <label class="fld">Kecamatan<select id="a-kec"></select></label>
+                    <label class="fld">Desa<select id="a-desa"></select></label>
+                </div>
+                <div class="bar"><button type="button" class="mode" id="a-m1" aria-pressed="true">Pilih dari
+                        daftar</button><button type="button" class="mode" id="a-m2" aria-pressed="false">Tambah
+                        manual</button></div>
+                <p class="msg warn hide" id="a-nodata">Desa ini tidak ada di daftar SLS. Pilih &quot;Tambah manual&quot;
+                    untuk mengisi RT dan SubSLS.</p>
+                <div id="a-gridwrap">
+                    <div class="bar"><button type="button" class="btn alt" id="a-all">Pilih semua</button><button
+                            type="button" class="btn alt" id="a-none">Kosongkan</button>
+                        <label><input type="checkbox" id="a-special"> tampilkan SLS khusus (1xxx, 2xxx, 5xxx,
+                            6xxx)</label><span class="count" id="a-count"></span>
+                    </div>
+                    <div class="bar"><input type="search" id="a-quick" class="qin"
+                            placeholder="Cepat: 2,3,4 atau 2-6"><button type="button" class="btn alt"
+                            id="a-qgo">Pilih</button></div>
+                    <div class="msg" id="a-qmsg"></div>
+                    <div class="grid" id="a-grid"></div>
+                </div>
+                <div id="a-manual" class="hide two">
+                    <label class="fld">RT / SLS<input id="a-rt" placeholder="2,3,4 atau 2-6"></label>
+                    <label class="fld">SubSLS<input id="a-subin" placeholder="0-3 berarti 00,01,02,03"
+                            value="0"></label>
+                </div>
+                <div class="bar"><button type="button" class="btn" id="a-add">Tambahkan ke tabel</button></div>
+                <div class="msg" id="a-msg" aria-live="polite"></div>
+            </div>
+            <h2 class="lbl">3 · Hasil</h2>
+            <div class="sum" id="a-sum"></div>
+            <div class="tw">
+                <table class="t">
+                    <thead>
+                        <tr>
+                            <th>PROVINSI</th>
+                            <th>KAB</th>
+                            <th>KEC</th>
+                            <th>DESA</th>
+                            <th>SLS</th>
+                            <th>SUBSLS</th>
+                            <th>Email Pengawas</th>
+                            <th>Email Pencacah</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="a-body"></tbody>
+                </table>
+            </div>
+            <div class="bar"><button type="button" class="btn" id="a-xlsx">Unduh Excel</button><button type="button"
+                    class="btn alt" id="a-copy">Salin</button>
+                <label class="btn alt" style="cursor:pointer">Impor file Pencacah<input type="file" id="a-file"
+                        accept=".xlsx,.xls,.csv" style="display:none"></label>
+                <button type="button" class="btn danger" id="a-clear">Hapus semua</button>
+            </div>
+            <div class="msg" id="a-msg2" aria-live="polite"></div>
+            <details>
+                <summary id="a-covsum">Cek cakupan</summary>
+                <div id="a-cov"></div>
+            </details>
+            <p class="note">Tabel disimpan di browser ini saja (tidak dikirim ke mana pun). Baris merah: SLS yang sama
+                diberikan ke lebih dari satu pencacah.</p>
+        </section>
+
+    </main>
+    <script src="data.js"></script>
+    <script>
+        const KN = Object.fromEntries(DATA.kec.map(k => [k[0], k[1]]));
+        let sel = "";
+        const q = document.getElementById("q"), list = document.getElementById("list"), cnt = document.getElementById("cnt"), chips = document.getElementById("chips");
+        const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+        const segAll = t => [[0, 4, "k1"], [4, 7, "k2"], [7, 10, "k3"], [10, 14, "k4"], [14, 16, "k5"]].filter(p => t.length > p[0]).map(p => `<span class="${p[2]}">${t.slice(p[0], p[1])}</span>`).join("");
+        const seg = (a, b, c) => `<span class="k1">6204</span><span class="k2">${a}</span>` + (c ? `<span class="k3">${b}</span>` : "");
+        function build() {
+            chips.innerHTML = `<button type="button" class="chip" data-k="" aria-pressed="${sel === ""}">Semua</button>` +
+                DATA.kec.map(k => `<button type="button" class="chip" data-k="${k[0]}" aria-pressed="${sel === k[0]}"><b>${k[0]}</b>${esc(k[1])}</button>`).join("");
+        }
+        function render() {
+            const t = q.value.trim().toLowerCase().replace(/\s+/g, " ");
+            const tn = t.replace(/[\[\]]/g, "");
+            const rows = [];
+            DATA.kec.forEach(([kk, nm]) => {
+                if (sel && sel !== kk) return;
+                const full = "6204" + kk;
+                if (!tn || nm.toLowerCase().includes(tn) || full.includes(tn)) rows.push({ kec: 1, kk, nm, full });
+            });
+            DATA.desa.forEach(([kk, dd, nm]) => {
+                if (sel && sel !== kk) return;
+                const full = "6204" + kk + dd;
+                const hay = (nm + " " + KN[kk] + " " + full + " " + dd).toLowerCase();
+                if (!tn || tn.split(" ").every(w => hay.includes(w))) rows.push({ kk, dd, nm, full });
+            });
+            const nd = rows.filter(r => !r.kec).length, nk = rows.length - nd;
+            cnt.textContent = `${nk} kecamatan, ${nd} desa`;
+            if (!rows.length) { list.innerHTML = '<div class="empty">Tidak ada yang cocok. Coba kata lain atau sebagian kode.</div>'; return }
+            list.innerHTML = rows.map(r => `<div class="row${r.kec ? " kecrow" : ""}"><div class="code">${seg(r.kk, r.dd, !r.kec)}</div><div class="nm">${esc(r.nm)}<small>${r.kec ? "Kecamatan" : "Kec. " + esc(KN[r.kk])}</small></div><button type="button" class="copy" data-c="${r.full}">Salin</button></div>`).join("");
+        }
+        list.addEventListener("click", e => {
+            const b = e.target.closest(".copy"); if (!b) return;
+            const done = () => { b.textContent = "Tersalin"; b.classList.add("ok"); setTimeout(() => { b.textContent = "Salin"; b.classList.remove("ok") }, 1200) };
+            try { navigator.clipboard.writeText(b.dataset.c).then(done, fb) } catch (_) { fb() }
+            function fb() { const a = document.createElement("textarea"); a.value = b.dataset.c; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); done() } catch (_) { } a.remove() }
+        });
+        chips.addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; sel = c.dataset.k; build(); render() });
+        q.addEventListener("input", render);
+        (function () {
+            const b = document.getElementById("th"), r = document.documentElement;
+            const label = () => { const t = r.dataset.theme === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap"; b.setAttribute("aria-label", t); b.title = t };
+            label();
+            b.addEventListener("click", () => {
+                r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
+                try { localStorage.setItem("patok.theme", r.dataset.theme) } catch (e) { }
+                label();
+            });
+        })();
+
+        const KD = {}; DATA.desa.forEach(d => { KD[d[0] + d[1]] = d[2] });
+        let lastTsv = "";
+        function decode(raw) {
+            const t = raw.replace(/\D/g, "");
+            if (!t) return null;
+            let kab = "6204", kk, dd;
+            if (t.length === 16 || t.length === 14 || t.length === 12) {
+                let k, d, s, b;
+                if (t.length === 12) { k = t.slice(0, 3); d = t.slice(3, 6); s = t.slice(6, 10); b = t.slice(10) }
+                else { if (t.slice(0, 4) !== kab) return { bad: "Awalan " + t.slice(0, 4) + " bukan Barito Selatan (6204)" }; k = t.slice(4, 7); d = t.slice(7, 10); s = t.slice(10, 14); b = t.length === 16 ? t.slice(14) : "" }
+                if (!KN[k]) return { bad: "Kode kecamatan " + k + " tidak ditemukan" };
+                if (!KD[k + d]) return { bad: "Desa " + d + " di Kec. " + KN[k] + " belum ada di data", kec: KN[k] };
+                const rt = s[0] === "0" ? "RT " + (+s) : "SLS khusus";
+                let note = ""; const L = (typeof SLS !== "undefined") && SLS[kab + k + d];
+                if (L) { if (!L[s]) note = "SLS ini tidak ada di daftar WSS"; else if (b && !L[s].includes(b)) note = "SubSLS " + b + " tidak ada di daftar WSS (tersedia: " + L[s].join(", ") + ")" }
+                return { lv: "SLS", nm: KD[k + d], sub: rt + " (SLS " + s + ")" + (b ? ", SubSLS " + b : "") + " · Kec. " + KN[k], full: kab + k + d + s + b, kec: KN[k], sls: s, ss: b, note };
+            }
+            if (t.length === 4) { return t === "6204" ? { kab: 1, lv: "Kabupaten", nm: "BARITO SELATAN", sub: "Kalimantan Tengah" } : { bad: "Kode kabupaten " + t + " bukan Barito Selatan (6204)" } }
+            if (t.length === 10 || t.length === 7) { if (t.slice(0, 4) !== kab) return { bad: "Awalan " + t.slice(0, 4) + " bukan Barito Selatan (6204)" }; kk = t.slice(4, 7); dd = t.slice(7) }
+            else if (t.length === 6) { kk = t.slice(0, 3); dd = t.slice(3) }
+            else if (t.length === 3) { kk = t; dd = "" }
+            else return { bad: "Panjang kode tidak dikenal (" + t.length + " digit). Pakai 16, 14, 12, 10, 7, 6, atau 3 digit" };
+            if (!KN[kk]) return { bad: "Kode kecamatan " + kk + " tidak ditemukan" };
+            if (!dd) return { lv: "Kecamatan", nm: KN[kk], sub: "Kab. Barito Selatan", full: kab + kk };
+            if (!KD[kk + dd]) return { bad: "Desa " + dd + " di Kec. " + KN[kk] + " belum ada di data", kec: KN[kk] };
+            return { lv: "Desa", nm: KD[kk + dd], sub: "Kec. " + KN[kk] + ", Kab. Barito Selatan", full: kab + kk + dd, kec: KN[kk] };
+        }
+        function renderCodes() {
+            const toks = document.getElementById("codes").value.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+            const out = document.getElementById("res"); let ok = 0, bad = 0; const tsv = ["Kode\tLevel\tNama\tKecamatan\tSLS\tSubSLS"];
+            out.innerHTML = toks.map(raw => {
+                const r = decode(raw);
+                if (!r || r.bad) { bad++; tsv.push(raw + "\tTidak ditemukan\t" + (r ? r.bad : "") + "\t\t\t"); return `<div class="row bad"><div class="code">${esc(raw.replace(/\D/g, "") || raw)}</div><div class="who">Tidak ditemukan<small>${esc(r ? r.bad : "Kode kosong")}</small></div></div>` }
+                ok++; tsv.push((r.full || raw.replace(/\D/g, "")) + "\t" + r.lv + "\t" + r.nm + "\t" + (r.kec || "") + "\t" + (r.sls || "") + "\t" + (r.ss || ""));
+                return `<div class="row${r.lv === "Kecamatan" ? " kecrow" : ""}"><div class="code">${segAll(raw.replace(/\D/g, ""))}</div><div class="who">${esc(r.nm)}<small>${esc(r.lv)} · ${esc(r.sub)}${r.note ? ` · <span class="warn">${esc(r.note)}</span>` : ""}</small></div></div>`
+            }).join("");
+            lastTsv = tsv.join("\n");
+            document.getElementById("cnt2").textContent = toks.length ? `${ok} cocok, ${bad} tidak ditemukan` : "Bisa kode desa (10 digit), SLS (14 atau 16 digit), kecamatan (7 digit), atau tanpa 6204 (6 digit).";
+        }
+        document.getElementById("codes").addEventListener("input", renderCodes);
+        document.getElementById("cp2").addEventListener("click", function () {
+            if (!lastTsv) return; const b = this;
+            const done = () => { b.textContent = "Tersalin"; b.classList.add("ok"); setTimeout(() => { b.textContent = "Salin hasil"; b.classList.remove("ok") }, 1200) };
+            try { navigator.clipboard.writeText(lastTsv).then(done) } catch (_) { }
+        });
+        function tab(n) {
+            [1, 2, 3].forEach(i => { document.getElementById("v" + i).classList.toggle("hide", n !== i); document.getElementById("t" + i).setAttribute("aria-selected", n === i) });
+            document.getElementById("main").classList.toggle("wide", n === 3);
+            if (n === 1) q.focus(); else if (n === 2) document.getElementById("codes").focus();
+        }
+        [1, 2, 3].forEach(i => { document.getElementById("t" + i).onclick = () => tab(i) });
+        build(); render();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="sls.js"></script>
+    <script src="assign.js"></script>
+</body>
+
+</html>
