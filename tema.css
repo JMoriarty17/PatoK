@@ -18,15 +18,17 @@
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;             /* huruf kode */
 }
 
-/* ===== Mode gelap (otomatis mengikuti perangkat) ===== */
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#121817;--card:#182120;--ink:#ece6d2;--mute:#a2a08f;--line:#2f3a37;--hi:#1f2d2b;
-    --kab:#8f8a78;--kec:#58c1ad;--des:#f0915a;color-scheme:dark;
-  }
-}
-/* Mode gelap lewat tombol "Mode gelap" (nilainya harus sama dengan blok di atas) */
+/* ===== Mode gelap =====
+   Aktif hanya kalau tombol "Mode gelap" ditekan (pilihan diingat di browser dan berlaku
+   di semua halaman). Default selalu terang, tidak mengikuti pengaturan perangkat. */
 :root[data-theme="dark"]{
-  --bg:#121817;--card:#182120;--ink:#ece6d2;--mute:#a2a08f;--line:#2f3a37;--hi:#1f2d2b;
-  --kab:#8f8a78;--kec:#58c1ad;--des:#f0915a;color-scheme:dark;
+  --bg:#121817;--card:#182120;--ink:#f5f7f6;--mute:#a3adab;--line:#2f3a37;--hi:#1f2d2b;
+  --kab:#8c9694;--kec:#58c1ad;--des:#f0915a;color-scheme:dark;
 }
+
+/* ===== Tombol ganti tema (ikon bulan/matahari) ===== */
+.themebtn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1.5px solid var(--ink);border-radius:var(--r);background:none;color:var(--ink);cursor:pointer}
+.themebtn:hover{background:var(--ink);color:var(--bg)}
+.themebtn .sun{display:none}
+:root[data-theme="dark"] .themebtn .sun{display:block}
+:root[data-theme="dark"] .themebtn .moon{display:none}
